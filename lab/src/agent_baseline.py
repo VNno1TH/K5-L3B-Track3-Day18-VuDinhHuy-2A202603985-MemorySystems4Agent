@@ -97,7 +97,7 @@ class BaselineAgent:
         parts: list[str] = []
         if "name" in facts and ("tên" in msg_low or "là ai" in msg_low or "tóm tắt" in msg_low):
             parts.append(f"Tên: {facts['name']}")
-        if "location" in facts and ("ở đâu" in msg_low or "nơi ở" in msg_low or "còn ở" in msg_low):
+        if "location" in facts and any(k in msg_low for k in ("ở đâu", "nơi ở", "còn ở", "sống ở", "đang sống", "nơi mình")):
             parts.append(f"Nơi ở: {facts['location']}")
         if "profession" in facts and ("nghề" in msg_low or "làm gì" in msg_low or "tóm tắt" in msg_low):
             parts.append(f"Nghề nghiệp: {facts['profession']}")
