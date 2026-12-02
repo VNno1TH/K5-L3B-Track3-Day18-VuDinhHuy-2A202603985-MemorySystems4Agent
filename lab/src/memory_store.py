@@ -148,8 +148,8 @@ def _extract_name(sentence: str) -> str | None:
     if any(w in s_low for w in ("corgi", "thú cưng", "chó", "mèo")) and "tên mình" not in s_low and "mình tên" not in s_low:
         return None
     patterns = (
-        r"(?:mình tên là|mình tên|tên mình là|tên mình)\s+([A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*(?:\s+[A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*){0,3})",
-        r"(?:^|,\s*)tên(?:\s+là)?\s+([A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*(?:\s+[A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*){0,3})",
+        r"(?i:mình tên là|mình tên|tên mình là|tên mình)\s+([A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*(?:\s+[A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*){0,3})",
+        r"(?:^|,\s*)(?i:tên(?:\s+là)?)\s+([A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*(?:\s+[A-ZÀ-Ỹ0-9][\wÀ-ỹ0-9]*){0,3})",
     )
     for pat in patterns:
         match = re.search(pat, sentence)
