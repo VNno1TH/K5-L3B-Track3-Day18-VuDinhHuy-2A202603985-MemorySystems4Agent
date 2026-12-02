@@ -31,6 +31,7 @@ _QUESTION_PHRASES = (
     "có biết",
     "nhắc lại giúp",
     "thử nhớ lại",
+    "tóm tắt ngắn về mình",
 )
 
 
@@ -216,10 +217,16 @@ def _extract_profession(sentence: str) -> str | None:
         if any(noise in c_low for noise in ("câu đùa", "đùa với", "hay là chuyển sang", "không còn làm", "không còn là")):
             continue
         match = re.search(
-            r"(?:chuyển sang|nghề nghiệp(?: hiện tại)?(?: vẫn)? là|nghề(?: của mình)?(?: vẫn)? là|đang làm|mình làm|nghề)\s+([a-zA-ZÀ-ỹ0-9][a-zA-ZÀ-ỹ0-9\s/-]{1,40})",
+            r"(?:chuyển sang|nghề nghiệp(?: hiện tại)?(?: vẫn)? là|nghề(?: của mình)?(?: vẫn)? là|đang làm|mình làm)\s+([a-zA-ZÀ-ỹ0-9][a-zA-ZÀ-ỹ0-9\s/-]{1,40})",
             clause,
             flags=re.IGNORECASE,
         )
+        if not match:
+            match = re.search(
+                r"\bnghề\s+([a-zA-ZÀ-ỹ0-9][a-zA-ZÀ-ỹ0-9\s/-]{1,40}?\bengineer\b)",
+                clause,
+                flags=re.IGNORECASE,
+            )
         if match:
             candidate = match.group(1)
             candidate = re.split(r"\s+(?:cho|nữa|không đổi|chứ|với|ở|để)\b", candidate, maxsplit=1)[0]
